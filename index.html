@@ -145,6 +145,21 @@ html{scroll-padding-top:140px;scroll-behavior:smooth}
 .empty{text-align:center;padding:var(--s9) var(--s4);color:var(--mute)}
 .empty b{display:block;font:700 32px/1.1 var(--f-d);color:var(--ink);margin-bottom:var(--s2)}
 .loading{text-align:center;padding:var(--s8);color:var(--mute)}
+.older{background:var(--bg)!important;--ink2:var(--ink);--sh:var(--choc);border-top:2px solid var(--ink)}
+.older-h{margin-bottom:var(--s4)}
+.older-h h2{font:700 clamp(26px,4vw,40px)/1 var(--f-d);font-variation-settings:"SOFT" 100}
+.older-h p{margin:var(--s2) 0 0;color:var(--mute);font-size:var(--t-s)}
+.older details{border-bottom:2px solid var(--ink)}
+.older summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding-block:var(--s4);cursor:pointer;list-style:none;min-height:44px}
+.older summary::-webkit-details-marker{display:none}
+.older summary:hover .t b{text-decoration:underline}
+.older summary .no{font:800 32px/1 var(--f-d);color:var(--orange);font-variation-settings:"SOFT" 100}
+.older summary .t{display:grid;gap:2px}.older summary b{font:600 var(--t-m)/1.2 var(--f-t)}.older summary small{color:var(--mute);font-size:var(--t-s)}
+.older .chev{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 22px/1 var(--f-t);transition:transform .2s}
+.older details[open] .chev{transform:rotate(45deg)}
+.older .inner{padding-block:var(--s4) var(--s6)}
+.older .inner .band-h{display:none}
+@media(max-width:720px){.older .inner .band-h{display:grid}.older .inner .band-h .no,.older .inner .band-h>div:not(.arrows){display:none}.older .inner .band-h{margin-bottom:var(--s4)}}
 @media(max-width:720px){
  .arrows{display:flex}
  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--s4);margin-inline:calc(-1*var(--s4));padding:var(--s1) var(--s4) var(--s5);scroll-padding-inline:var(--s4);scrollbar-width:none}
@@ -295,6 +310,19 @@ function chrome(list){
   if(cats.length) $('#roll').innerHTML = [...cats,...cats,...cats,...cats].map(c=>`<span>${esc(c)}</span>`).join('');
 }
 
+const OPEN_LATEST = 3;   // quantos archives mais recentes aparecem abertos
+const anchor = () => (location.hash.match(/^#archive-(\d+)$/)||[])[1];
+const head = (g,arr,a) => {
+  const post = safeUrl(a.link_post);
+  const label = a.archive ? `Archive nº ${a.archive}` : '';
+  return `<div class="band-h"><span class="no" aria-hidden="true">${a.archive?esc(a.archive):'✺'}</span><div>
+      ${label?`<small>${post?`<a href="${esc(post)}" target="_blank" rel="noopener">${label} · ver o post ↗</a>`:label}</small>`:''}
+      <h2>${esc(a.titulo||g)}</h2><p>${a.titulo?esc(g)+' · ':''}${arr.length} ${arr.length===1?'achado':'achados'}</p></div>
+      ${arr.length>1?`<div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Próximo">→</button><span>Deslize para ver todos</span></div>`:''}</div>`;
+};
+const grid = arr => `<div class="grid">${arr.map(card).join('')}</div>`;
+const idOf = a => a.archive ? `archive-${a.archive}` : '';
+
 function render(){
   document.body.classList.toggle('is-preview', preview());
   const all = visible();
@@ -306,22 +334,28 @@ function render(){
     $('#list').innerHTML = `<div class="empty"><b>Nada nesta gaveta</b>Tente outra palavra ou volte para todas as categorias.</div>`;
     return;
   }
-  const top = list.filter(p=>p.top);
   const info = g => arch[norm(g).trim()] || {};
   const groups = [...new Set(list.map(p=>p.categoria||'Outros'))]
     .map(g=>[g,list.filter(p=>(p.categoria||'Outros')===g),info(g)])
-    .sort((a,b)=>(a[2].archive||'999').localeCompare(b[2].archive||'999'));
-  if(top.length && cat==='Tudo' && !words.length) groups.unshift(['Em destaque',top,{}]);
-  $('#list').innerHTML = groups.map(([g,arr,a]) => {
-    const post = safeUrl(a.link_post);
-    const label = a.archive ? `Archive nº ${a.archive}` : '';
-    return `<section class="band"><div class="wrap">
-    <div class="band-h"><span class="no" aria-hidden="true">${a.archive?esc(a.archive):'✺'}</span><div>
-      ${label?`<small>${post?`<a href="${esc(post)}" target="_blank" rel="noopener">${label} · ver o post ↗</a>`:label}</small>`:''}
-      <h2>${esc(a.titulo||g)}</h2><p>${a.titulo?esc(g)+' · ':''}${arr.length} ${arr.length===1?'achado':'achados'}</p></div>
-      ${arr.length>1?`<div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Próximo">→</button><span>Deslize para ver todos</span></div>`:''}</div>
-    <div class="grid">${arr.map(card).join('')}</div></div></section>`; }).join('');
+    .sort((x,y)=>(y[2].archive||'000').localeCompare(x[2].archive||'000'));   // mais recente primeiro
+  const browsing = cat==='Tudo' && !store && !words.length;
+  const top = list.filter(p=>p.top);
+  const open = browsing ? groups.slice(0,OPEN_LATEST) : groups;
+  const older = browsing ? groups.slice(OPEN_LATEST) : [];
+  const wanted = anchor();
+  let html = (browsing && top.length ? `<section class="band"><div class="wrap">${head('Em destaque',top,{})}${grid(top)}</div></section>` : '')
+    + open.map(([g,arr,a]) => `<section class="band" id="${idOf(a)}"><div class="wrap">${head(g,arr,a)}${grid(arr)}</div></section>`).join('');
+  if(older.length) html += `<section class="band older"><div class="wrap">
+      <div class="older-h"><h2>Archives anteriores</h2><p>${older.length} ${older.length===1?'post':'posts'} · toque para abrir</p></div>
+      ${older.map(([g,arr,a]) => `<details id="${idOf(a)}"${wanted&&wanted===a.archive?' open':''}><summary>
+          <span class="no">${a.archive?esc(a.archive):'✺'}</span><span class="t"><b>${esc(a.titulo||g)}</b><small>${a.titulo?esc(g)+' · ':''}${arr.length} ${arr.length===1?'achado':'achados'}</small></span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="inner">${head(g,arr,a)}${grid(arr)}</div></details>`).join('')}
+    </div></section>`;
+  $('#list').innerHTML = html;
+  lastKey = all.map(p=>p.nome).join('|');
+  if(wanted){ const el = document.getElementById('archive-'+wanted); if(el) requestAnimationFrame(()=>el.scrollIntoView()); }
 }
+let lastKey = '';
 
 $('#pills').addEventListener('click', e => {
   const b = e.target.closest('.pill'); if(!b) return;
@@ -330,12 +364,13 @@ $('#pills').addEventListener('click', e => {
 });
 $('#list').addEventListener('click', e => {
   const b = e.target.closest('.arrows button'); if(!b) return;
-  const g = b.closest('.band').querySelector('.grid');
+  const g = b.closest('.band-h').nextElementSibling;
   g.scrollBy({left: +b.dataset.dir * g.querySelector('.card').offsetWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 $('#q').addEventListener('input', e => { q = e.target.value; render(); });
 addEventListener('hashchange', render);
-setInterval(render, 60000);
+// a cada minuto, só redesenha se algum agendado entrou no ar (não fecha nada que a pessoa abriu)
+setInterval(() => { if(visible().map(p=>p.nome).join('|') !== lastKey) render(); }, 60000);
 load();
 }
 </script>
