@@ -116,10 +116,16 @@ html{scroll-padding-top:140px;scroll-behavior:smooth}
 .band:nth-child(4n+3){background:var(--mustard);--ink2:var(--choc);--sh:var(--choc)}
 .band:nth-child(4n+4){background:var(--walnut);--ink2:var(--cream);--sh:#1a0b04}
 .band-h{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--s2) var(--s5);color:var(--ink2);margin-bottom:var(--s6)}
-.band-h .no{font:800 clamp(56px,10vw,120px)/.8 var(--f-d);color:var(--orange);text-shadow:3px 3px 0 var(--sh)}
+.band-h .no{font:800 clamp(52px,9vw,112px)/.8 var(--f-d);color:var(--orange);text-shadow:3px 3px 0 var(--sh)}
 .band:nth-child(4n+3) .no{color:var(--cream)}
 .band-h h2{font:700 clamp(30px,5vw,52px)/1 var(--f-d)}
 .band-h p{margin:var(--s2) 0 0;font-size:var(--t-s);opacity:.85}
+.band-h small{display:block;font:600 var(--t-s)/1 var(--f-t);margin-bottom:var(--s2);opacity:.9}
+.band-h a{color:inherit}
+.arrows{display:none;gap:var(--s2);grid-column:1/-1}
+.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink2);background:transparent;color:var(--ink2);font:600 18px/1 var(--f-t);cursor:pointer}
+.arrows span{align-self:center;font-size:var(--t-s);opacity:.85;margin-inline-start:var(--s2)}
+}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:var(--s6) var(--s5)}
 .card{display:flex;flex-direction:column;background:var(--paper);color:var(--choc);border:2px solid var(--choc);border-radius:var(--r);overflow:hidden;text-decoration:none;box-shadow:6px 6px 0 var(--sh);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sh)}
@@ -140,6 +146,12 @@ html{scroll-padding-top:140px;scroll-behavior:smooth}
 .empty{text-align:center;padding:var(--s9) var(--s4);color:var(--mute)}
 .empty b{display:block;font:700 32px/1.1 var(--f-d);color:var(--ink);margin-bottom:var(--s2)}
 .loading{text-align:center;padding:var(--s8);color:var(--mute)}
+@media(max-width:720px){
+ .arrows{display:flex}
+ .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--s4);margin-inline:calc(-1*var(--s4));padding:var(--s1) var(--s4) var(--s5);scroll-padding-inline:var(--s4);scrollbar-width:none}
+ .grid::-webkit-scrollbar{display:none}
+ .grid .card{flex:0 0 78%;scroll-snap-align:start}
+ .band{padding-block:var(--s7)}
 </style>
 <main id="list"><p class="loading">Abrindo o arquivo…</p></main>
 
@@ -171,6 +183,11 @@ const SHEET = '1PRKYXyUoAuFoViXsAKA6U1bSV1hxNyK0HXnZHNT5kQ0';
 // Cópia da planilha, usada só quando ela não pode ser lida (por exemplo, na prévia do Claude).
 const SNAP = {
   lojas: [{loja:'Shopee',aba:'Shopee',cor:'#EE4D2D',ativa:'TRUE'},{loja:'Mercado Livre',aba:'Mercado Livre',cor:'#FFE600',ativa:'TRUE'}],
+  archives: [
+    {archive:'001',categoria:'Cantinho de trabalho',titulo:'O setup dos sonhos',link_post:''},
+    {archive:'002',categoria:'Natal',titulo:'',link_post:''},
+    {archive:'003',categoria:'Cozinha & casa',titulo:'',link_post:''},
+    {archive:'004',categoria:'Decoração',titulo:'Decorações super diferentes',link_post:''}],
   abas: {
     'Shopee': [
       ['TRUE','','💡','Luminária de mesa','Cantinho de trabalho','https://s.shopee.com.br/9KkJLShmqd','img/produtos/luminaria-mesa.webp'],
@@ -233,7 +250,7 @@ function ink(hex){
   return (r*299+g*587+b*114)/1000>150?'#2b170c':'#ffffff';
 }
 
-let items=[], cat='Tudo', store='', q='';
+let items=[], arch={}, cat='Tudo', store='', q='';
 const preview = () => location.hash === '#preview';
 
 async function load(){
@@ -245,6 +262,9 @@ async function load(){
     lojas = SNAP.lojas;
     for(const [k,rows] of Object.entries(SNAP.abas)) data[k] = rows.map(r=>Object.fromEntries(COLS.map((c,i)=>[c,r[i]??''])));
   }
+  let archs;
+  try{ archs = (await tab('Archives')).filter(a=>a.categoria); }catch(e){ archs = SNAP.archives; }
+  arch = Object.fromEntries(archs.map(a=>[norm(a.categoria).trim(), {...a, archive:String(a.archive||'').replace(/\D/g,'').padStart(3,'0')}]));
   items = lojas.flatMap(l => (data[l.aba||l.loja]||[])
     .filter(p => p.nome && safeUrl(p.link))
     .map(p => ({...p, loja:l.loja, cor:l.cor||'#5a2a12', on:yes(p.ativo), quando:when(p.publicar_em), top:yes(p.destaque)})));
@@ -287,17 +307,31 @@ function render(){
     return;
   }
   const top = list.filter(p=>p.top);
-  const groups = [...new Set(list.map(p=>p.categoria||'Outros'))].map(g=>[g,list.filter(p=>(p.categoria||'Outros')===g)]);
-  if(top.length && cat==='Tudo' && !words.length) groups.unshift(['Em destaque',top]);
-  $('#list').innerHTML = groups.map(([g,arr],n) => `<section class="band"><div class="wrap">
-    <div class="band-h"><span class="no" aria-hidden="true">${two(n+1)}</span><div><h2>${esc(g)}</h2><p>${arr.length} ${arr.length===1?'achado':'achados'} nesta gaveta</p></div></div>
-    <div class="grid">${arr.map(card).join('')}</div></div></section>`).join('');
+  const info = g => arch[norm(g).trim()] || {};
+  const groups = [...new Set(list.map(p=>p.categoria||'Outros'))]
+    .map(g=>[g,list.filter(p=>(p.categoria||'Outros')===g),info(g)])
+    .sort((a,b)=>(a[2].archive||'999').localeCompare(b[2].archive||'999'));
+  if(top.length && cat==='Tudo' && !words.length) groups.unshift(['Em destaque',top,{}]);
+  $('#list').innerHTML = groups.map(([g,arr,a]) => {
+    const post = safeUrl(a.link_post);
+    const label = a.archive ? `Archive nº ${a.archive}` : '';
+    return `<section class="band"><div class="wrap">
+    <div class="band-h"><span class="no" aria-hidden="true">${a.archive?esc(a.archive):'✺'}</span><div>
+      ${label?`<small>${post?`<a href="${esc(post)}" target="_blank" rel="noopener">${label} · ver o post ↗</a>`:label}</small>`:''}
+      <h2>${esc(a.titulo||g)}</h2><p>${a.titulo?esc(g)+' · ':''}${arr.length} ${arr.length===1?'achado':'achados'}</p></div>
+      ${arr.length>1?`<div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Próximo">→</button><span>Deslize para ver todos</span></div>`:''}</div>
+    <div class="grid">${arr.map(card).join('')}</div></div></section>`; }).join('');
 }
 
 $('#pills').addEventListener('click', e => {
   const b = e.target.closest('.pill'); if(!b) return;
   if(b.dataset.k==='cat') cat = b.dataset.v; else store = store===b.dataset.v ? '' : b.dataset.v;
   render();
+});
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('.arrows button'); if(!b) return;
+  const g = b.closest('.band').querySelector('.grid');
+  g.scrollBy({left: +b.dataset.dir * g.querySelector('.card').offsetWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 $('#q').addEventListener('input', e => { q = e.target.value; render(); });
 addEventListener('hashchange', render);
