@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Archives Club</title>
 <meta name="claude:search" content="Catálogo de achados de afiliado do Little Archives Club em estilo mid-century vintage, com os links diretos dos produtos dos posts. A pessoa rola por faixas coloridas de categorias, busca por nome e abre o produto na Shopee ou no Mercado Livre. Visual de sala anos 60 e 70 em nogueira, laranja queimado, mostarda e oliva, com selo estrelado e cards de catálogo retrô.">
+<script>try{if(location.hash==='#preview')localStorage.setItem('umami.disabled','1');if(location.hash==='#contar')localStorage.removeItem('umami.disabled')}catch(e){}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d21cc5b4-03a8-44b1-a83c-40bae34e8ff3" data-domains="littlearchivesclub.netlify.app"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -236,6 +238,7 @@ const safeUrl = u => /^https?:\/\//i.test(String(u).trim()) ? String(u).trim() :
 const safeImg = u => { const v=String(u||'').trim(); return /^https?:\/\//i.test(v) || /^[\w\-./]+\.(webp|jpe?g|png|gif)$/i.test(v) ? v : ''; };
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const two = n => String(n).padStart(2,'0');
+const track = (name, data) => { try { window.umami && umami.track(name, data); } catch(e){} };
 
 function csv(text){
   const rows=[];let row=[],f='',q=false;
@@ -291,7 +294,8 @@ const visible = () => { const now=new Date(); return items.filter(p => p.on && (
 function card(p,i){
   const later = p.quando && p.quando > new Date();
   const img = safeImg(p.imagem);
-  return `<a class="card" href="${esc(safeUrl(p.link))}" target="_blank" rel="sponsored noopener">
+  const ar = (arch[norm(p.categoria||'').trim()]||{}).archive || '';
+  return `<a class="card" href="${esc(safeUrl(p.link))}" target="_blank" rel="sponsored noopener" data-umami-event="Clique produto" data-umami-event-produto="${esc(p.nome)}" data-umami-event-loja="${esc(p.loja)}" data-umami-event-archive="${esc(ar)}">
     <div class="tile"><span class="em" aria-hidden="true">${esc(p.emoji||'✺')}</span>${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:''}
       <span class="store" style="background:${esc(p.cor)};color:${ink(p.cor)}">${esc(p.loja)}</span><span class="idx">Nº ${two(i+1)}</span>
       ${later?`<span class="when">Agendado para ${esc(p.quando.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</span>`:''}</div>
@@ -316,7 +320,7 @@ const head = (g,arr,a) => {
   const post = safeUrl(a.link_post);
   const label = a.archive ? `Archive nº ${a.archive}` : '';
   return `<div class="band-h"><span class="no" aria-hidden="true">${a.archive?esc(a.archive):'✺'}</span><div>
-      ${label?`<small>${post?`<a href="${esc(post)}" target="_blank" rel="noopener">${label} · ver o post ↗</a>`:label}</small>`:''}
+      ${label?`<small>${post?`<a href="${esc(post)}" target="_blank" rel="noopener" data-umami-event="Ver post" data-umami-event-archive="${esc(a.archive)}">${label} · ver o post ↗</a>`:label}</small>`:''}
       <h2>${esc(a.titulo||g)}</h2><p>${a.titulo?esc(g)+' · ':''}${arr.length} ${arr.length===1?'achado':'achados'}</p></div>
       ${arr.length>1?`<div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Próximo">→</button><span>Deslize para ver todos</span></div>`:''}</div>`;
 };
@@ -360,6 +364,7 @@ let lastKey = '';
 $('#pills').addEventListener('click', e => {
   const b = e.target.closest('.pill'); if(!b) return;
   if(b.dataset.k==='cat') cat = b.dataset.v; else store = store===b.dataset.v ? '' : b.dataset.v;
+  track('Filtro', {valor: b.dataset.v});
   render();
 });
 $('#list').addEventListener('click', e => {
@@ -367,7 +372,10 @@ $('#list').addEventListener('click', e => {
   const g = b.closest('.band-h').nextElementSibling;
   g.scrollBy({left: +b.dataset.dir * g.querySelector('.card').offsetWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
-$('#q').addEventListener('input', e => { q = e.target.value; render(); });
+let qt; $('#q').addEventListener('input', e => { q = e.target.value; render();
+  clearTimeout(qt); const t = q.trim(); if(t.length>2) qt = setTimeout(()=>track('Busca', {termo: t.toLowerCase()}), 1500); });
+$('#list').addEventListener('toggle', e => { if(e.target.matches('details') && e.target.open) track('Abrir archive', {archive: e.target.id.replace('archive-','')}); }, true);
+addEventListener('load', () => { const a = anchor(); if(a) setTimeout(()=>track('Chegou pelo link do archive', {archive: a}), 800); });
 addEventListener('hashchange', render);
 // a cada minuto, só redesenha se algum agendado entrou no ar (não fecha nada que a pessoa abriu)
 setInterval(() => { if(visible().map(p=>p.nome).join('|') !== lastKey) render(); }, 60000);
