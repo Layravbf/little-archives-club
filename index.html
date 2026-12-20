@@ -4,55 +4,182 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Archives Club</title>
-<meta name="claude:search" content="Catálogo de achados de afiliado do Little Archives Club em estilo mid-century vintage, com os links diretos dos produtos dos posts. A pessoa rola por faixas coloridas de categorias, busca por nome e abre o produto na Shopee ou no Mercado Livre. Visual de sala anos 60 e 70 em nogueira, laranja queimado, mostarda e oliva, com selo estrelado e cards de catálogo retrô.">
+<meta name="claude:search" content="Catálogo de achados de afiliado do Little Archives Club em estilo mid-century moderno, com os links diretos dos produtos dos posts. A pessoa navega pelos archives de cada post, busca por nome e abre o produto na Shopee ou no Mercado Livre. Visual claro e quente, com foto de sala em arco, formas geométricas Bauhaus em oliva, mostarda e laranja, e cards de produto limpos.">
 <script>try{if(location.hash==='#preview')localStorage.setItem('umami.disabled','1');if(location.hash==='#contar')localStorage.removeItem('umami.disabled')}catch(e){}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d21cc5b4-03a8-44b1-a83c-40bae34e8ff3" data-domains="littlearchivesclub.netlify.app"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Direção: "sala de 1968 numa tarde de sol". Fraunces macia nos títulos (letreiro de anúncio anos 70), Jost no texto (geométrica à la Futura). Paleta tirada da imagem: nogueira, laranja queimado, mostarda, oliva e creme. */
-:root{color-scheme:light dark;
---walnut:#5a2a12;--orange:#c8641f;--mustard:#e0a93f;--olive:#4f4f24;--cream:#f4e6cb;--paper:#fbf2e0;--choc:#2b170c;
---bg:light-dark(var(--cream),#21120a);--ink:light-dark(var(--choc),#f4e6cb);--mute:light-dark(#6a4426,#d8bf9c);
+/* Direção: "loft industrial à noite" — concreto, luz âmbar de luminária de papel, sofá verde, letreiro vermelho ON AIR e piso xadrez. Jost em tudo, Instrument Serif itálica nos números. */
+:root{color-scheme:dark;
+--olive:#5e7d3c;--mustard:#f2b55c;--orange:#e5362b;--walnut:#7a4524;--char:#0f0f0e;--cream:#efe9df;--glow:rgba(242,181,92,.45);
+--bg:#181817;--sand:#232321;--card:#262522;--ink:#efe9df;--mute:#aaa49a;--line:#3b3935;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--r:20px;--max:1200px;
---f-d:"Fraunces",Georgia,serif;--f-t:"Jost",system-ui,sans-serif;--t-s:14px;--t-b:17px;--t-m:22px;--t-l:clamp(40px,7.5vw,84px)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--f-t:"Jost",system-ui,sans-serif;--f-s:"Instrument Serif",Georgia,serif;--t-s:14px;--t-b:17px;--t-m:21px;--t-l:clamp(40px,5.6vw,76px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-b)/1.55 var(--f-t);overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.05;font-weight:700}
-h1,h2,.no,.burst b,.marquee div,.empty b,footer strong{font-variation-settings:"SOFT" 100}
-a{color:inherit}:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px) 0 0/6px 6px;color:var(--ink);font:var(--t-b)/1.55 var(--f-t);overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.02;letter-spacing:-.02em}
+a{color:inherit}:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--s4)}
-html{scroll-padding-top:140px;scroll-behavior:smooth}
+html{scroll-padding-top:150px;scroll-behavior:smooth}
+.shapes{display:flex;gap:6px;align-items:end}.shapes i{display:block;width:18px;height:18px}
+.c{border-radius:50%;background:var(--orange)}.h{border-radius:18px 18px 0 0;height:9px!important;background:var(--mustard)}.q{border-radius:0 18px 0 0;background:var(--olive)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Topo */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;color:var(--cream);isolation:isolate;background:#121211}
+.hero .bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:60% 58%;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(14,14,13,.88) 0%,rgba(14,14,13,.6) 38%,rgba(14,14,13,.1) 70%),linear-gradient(180deg,rgba(14,14,13,.55) 0%,transparent 22%,transparent 62%,var(--bg) 100%)}
+.orb{position:absolute;z-index:-1;right:5%;top:9%;width:clamp(110px,13vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff6e0,#f8cf86 45%,#e9a54b);box-shadow:0 0 80px 24px rgba(242,181,92,.5),0 0 220px 90px rgba(242,181,92,.22);translate:var(--mx,0) var(--my,0);animation:float 9s ease-in-out infinite;transition:translate .7s ease-out;mix-blend-mode:screen;opacity:.92}
+@keyframes float{50%{transform:translateY(-18px)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding-block:var(--s4);width:100%}
+.logo{display:flex;align-items:center;gap:var(--s3);font:500 var(--t-b)/1 var(--f-t);text-decoration:none}
+.seal{width:56px;height:56px;flex:none;color:var(--cream)}
+.top a.nav{flex:none;font:500 var(--t-s)/1 var(--f-t);text-decoration:none;padding:var(--s3) var(--s4);border:1.5px solid var(--cream);border-radius:999px;backdrop-filter:blur(6px);transition:background .2s,color .2s}
+.top a.nav:hover{background:var(--cream);color:var(--char)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s6);width:100%;padding-block:var(--s6)}
+.copy{display:grid;gap:var(--s5);justify-items:start;max-width:640px}
+.copy small{display:flex;align-items:center;gap:var(--s3);font:400 var(--t-m)/1 var(--f-s);font-style:italic;color:#d8d0c3}
+.copy h1{font-size:var(--t-l);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.copy p{margin:0;font-size:var(--t-m);line-height:1.45;color:#ddd5c8;max-width:32ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5)}
+.cta{display:inline-flex;align-items:center;gap:var(--s3);min-height:56px;padding:0 var(--s6);border-radius:999px;background:var(--orange);color:#fff;font:600 var(--t-b)/1 var(--f-t);text-decoration:none;box-shadow:0 10px 30px -10px rgba(229,54,43,.7);transition:background .25s,transform .25s,box-shadow .25s}
+.cta:hover{background:#f0473c;transform:translateY(-2px);box-shadow:0 0 0 6px rgba(229,54,43,.18),0 14px 36px -10px rgba(229,54,43,.8)}
+.stat{display:flex;align-items:center;gap:var(--s3);font-size:var(--t-s);color:#d8d0c3;line-height:1.3}
+.stat b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--mustard);color:var(--char);font:400 28px/1 var(--f-s);font-style:italic;box-shadow:0 0 28px var(--glow)}
+.peek{display:grid;gap:var(--s2);padding:var(--s3);border-radius:var(--r);background:rgba(20,20,19,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);text-decoration:none;color:var(--cream);transition:transform .3s,border-color .3s}
+.peek:empty{display:none}
+.peek:hover{transform:translateY(-4px);border-color:rgba(242,181,92,.6)}
+.peek small{font:400 16px/1 var(--f-s);font-style:italic;color:#d8d0c3;padding-inline:var(--s1)}
+.peek .row{display:flex;gap:var(--s2)}
+.peek img{width:72px;height:72px;border-radius:12px;object-fit:cover;display:block}
+.peek b{font:500 var(--t-s)/1 var(--f-t);padding-inline:var(--s1)}
+.cue{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--s2);padding-bottom:var(--s5);font-size:var(--t-s);color:#d8d0c3;text-decoration:none}
+.cue i{display:block;width:12px;height:12px;border-right:2px solid var(--mustard);border-bottom:2px solid var(--mustard);transform:rotate(45deg);animation:nudge 1.4s ease-in-out infinite;filter:drop-shadow(0 0 6px var(--glow))}
+@keyframes nudge{50%{transform:translateY(6px) rotate(45deg)}}
+.bulb{display:inline-block;width:12px;height:12px;border-radius:50%;background:#fbdca1;box-shadow:0 0 12px 3px rgba(242,181,92,.8);animation:breathe2 3s ease-in-out infinite}
+@keyframes breathe2{50%{box-shadow:0 0 18px 6px rgba(242,181,92,.9)}}
+.onair{padding:8px 14px;border-radius:5px;background:#fbf6ec;color:var(--orange);font:700 16px/1 var(--f-t);box-shadow:0 0 30px rgba(255,240,220,.35)}
+@media(max-width:820px){
+ .hero .bg{object-position:58% 40%}
+ .hero::before{background:linear-gradient(180deg,rgba(14,14,13,.7) 0%,rgba(14,14,13,.62) 45%,rgba(14,14,13,.85) 75%,var(--bg) 100%)}
+ .orb{right:-10%;top:20%;width:120px}
+ .copy h1{font-size:clamp(36px,10vw,44px)}
+ .hero-in{grid-template-columns:1fr;align-items:end}
+ .peek{justify-self:start}.peek img{width:58px;height:58px}
+}
+
+/* Faixa que rola */
+.marquee{background:var(--char);color:var(--mustard);overflow:hidden;white-space:nowrap;text-shadow:0 0 18px var(--glow)}
+.checker{height:28px;background:repeating-conic-gradient(var(--char) 0 25%,var(--cream) 0 50%) 0 0/28px 28px}
+.marquee div{display:inline-flex;gap:var(--s6);padding-block:var(--s4);font:400 26px/1 var(--f-s);font-style:italic;animation:roll 36s linear infinite}
+.marquee span::after{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--mustard);box-shadow:0 0 12px var(--glow);margin-inline-start:var(--s6);vertical-align:middle}
+.marquee span:nth-child(even)::after{background:var(--orange);box-shadow:0 0 12px rgba(229,54,43,.8)}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* Barra de busca e filtros */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:grid;gap:var(--s3);padding-block:var(--s3)}
+.search{display:flex;align-items:center;gap:var(--s2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding-inline:var(--s4);min-height:48px;transition:border-color .2s}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:16px var(--f-t);min-height:44px;outline:none}
+.search:focus-within{border-color:var(--mustard);box-shadow:0 0 0 3px rgba(242,181,92,.2)}
+.pills{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:44px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 var(--t-s)/1 var(--f-t);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pill:hover{border-color:var(--mustard)}
+.pill[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 0 18px -4px rgba(229,54,43,.8)}
+.pill .n{opacity:.6;margin-inline-start:var(--s1)}
+.sep{flex:none;width:1px;background:var(--line);margin-inline:var(--s1)}
+.preview{display:none;background:var(--olive);color:#fff;text-align:center;font:500 var(--t-s)/1.4 var(--f-t);padding:var(--s2) var(--s4)}
+.is-preview .preview{display:block}
+
+/* Archives */
+main{padding-bottom:var(--s7)}
+.band{padding-block:var(--s8)}
+.band:nth-child(even){background:var(--sand)}
+.band-h{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--s2) var(--s5);margin-bottom:var(--s6)}
+.band-h .no{position:relative;font:400 clamp(64px,9vw,120px)/.8 var(--f-s);font-style:italic;color:var(--ink);padding:0 var(--s2) 0 var(--s3);isolation:isolate}
+.band-h .no::before{content:"";position:absolute;z-index:-1;left:-.25em;top:-.2em;width:1.5em;height:1.3em;border-radius:50%;background:radial-gradient(closest-side,rgba(242,181,92,.42),transparent)}
+.band-h small{display:block;font:400 var(--t-m)/1 var(--f-s);font-style:italic;color:var(--mute);margin-bottom:var(--s2)}
+.band-h a{color:inherit}
+.band-h h2{font-size:clamp(30px,4.4vw,52px)}
+.band-h p{margin:var(--s2) 0 0;font-size:var(--t-s);color:var(--mute)}
+.arrows{display:none;gap:var(--s2);grid-column:1/-1;align-items:center}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 18px/1 var(--f-t);cursor:pointer}
+.arrows span{font-size:var(--t-s);color:var(--mute);margin-inline-start:var(--s2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--s5)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(242,181,92,.55);box-shadow:0 18px 44px -18px var(--glow)}
+.tile{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--sand);display:grid;place-items:center}
+.tile .em{font-size:64px;line-height:1}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .tile img{transform:scale(1.05)}
+.store{position:absolute;top:var(--s2);left:var(--s2);font:500 12px/1 var(--f-t);padding:6px 10px;border-radius:999px}
+.idx{position:absolute;top:var(--s2);right:var(--s2);font:400 15px/1 var(--f-s);font-style:italic;padding:5px 10px;border-radius:999px;background:rgba(15,15,14,.78);color:var(--cream)}
+.when{position:absolute;bottom:var(--s2);left:var(--s2);right:var(--s2);font:500 12px/1.3 var(--f-t);padding:6px 10px;border-radius:10px;background:var(--orange);color:#fff}
+.body{display:grid;gap:var(--s1);padding:var(--s4) var(--s2) var(--s2);flex:1;align-content:start}
+.body h3{font-size:var(--t-m);letter-spacing:-.01em}
+.body p{margin:0;color:var(--mute);font-size:var(--t-s)}
+.go{display:flex;justify-content:space-between;align-items:center;margin:var(--s2) var(--s2) var(--s2);padding-top:var(--s3);border-top:1px solid var(--line);font:500 var(--t-s)/1 var(--f-t);color:var(--ink)}
+.go span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cream);color:var(--char);transition:background .25s,transform .25s,color .25s}
+.card:hover .go span{background:var(--orange);color:#fff;transform:translateX(3px)}
+.empty{text-align:center;padding:var(--s9) var(--s4);color:var(--mute)}
+.empty b{display:block;font:400 36px/1.1 var(--f-s);font-style:italic;color:var(--ink);margin-bottom:var(--s2)}
+.loading{text-align:center;padding:var(--s8);color:var(--mute)}
+.kicker{display:inline-flex;align-items:center;gap:var(--s2);font:700 15px/1 var(--f-t);margin-bottom:var(--s5);padding:10px var(--s4);border-radius:6px;background:var(--cream);color:var(--orange);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 32px rgba(255,240,220,.35)}
+.kicker i{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);margin-bottom:var(--s6)}
+.sec-h small{display:block;font:400 var(--t-m)/1 var(--f-s);font-style:italic;color:var(--mute);margin-bottom:var(--s2)}
+.sec-h h2{font-size:clamp(32px,4.6vw,56px)}
+.sec-h p{margin:var(--s2) 0 0;color:var(--mute);font-size:var(--t-s);max-width:52ch}
+.clear,.more button{min-height:44px;padding:0 var(--s5);border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 var(--t-s)/1 var(--f-t);cursor:pointer;transition:background .2s,color .2s}
+.clear:hover,.more button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.more{display:grid;justify-items:center;gap:var(--s2);margin-top:var(--s6);font-size:var(--t-s);color:var(--mute)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:var(--s5);font:500 var(--t-s)/1 var(--f-t);text-decoration:none;border-bottom:1.5px solid var(--ink)}
+.body small{font:400 15px/1 var(--f-s);font-style:italic;color:var(--mute)}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:var(--s5)}
+.cover{display:grid;gap:var(--s3);text-decoration:none;color:var(--ink)}
+.cover .ph{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--char)}
+.cover .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cover:hover .ph img{transform:scale(1.04)}
+.cover .meta{display:grid;gap:2px;padding-inline:var(--s1)}
+.cover small{font:400 17px/1 var(--f-s);font-style:italic;color:var(--mute)}
+.cover b{font:500 19px/1.2 var(--f-t);letter-spacing:-.01em}
+.cover:hover b{text-decoration:underline}
+.cover em{font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:720px){
+ .arrows{display:flex}
+ .grid.slide{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--s4);margin-inline:calc(-1*var(--s4));padding:var(--s1) var(--s4) var(--s5);scroll-padding-inline:var(--s4);scrollbar-width:none}
+ .grid.slide::-webkit-scrollbar{display:none}
+ .grid.slide .card{flex:0 0 78%;scroll-snap-align:start}
+ .grid.all{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+ .all .card{padding:6px;border-radius:16px}.all .tile{border-radius:11px}
+ .all .body{padding:var(--s3) 4px 4px}.all .body h3{font-size:16px}
+ .all .go{margin:var(--s2) 4px 4px;font-size:12px}.all .go span{width:26px;height:26px}
+ .all .store{font-size:10px;padding:4px 7px}
+ .covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+ .sec-h{flex-wrap:wrap}
+ .band{padding-block:var(--s7)}
+}
+
+/* Rodapé */
+footer{background:var(--char);color:#d9d3c8}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s6);align-items:center;padding-block:var(--s7)}
+footer .seal{width:84px;height:84px;color:var(--mustard)}
+footer strong{display:block;font:400 30px/1.1 var(--f-s);font-style:italic;margin-bottom:var(--s2);color:var(--cream)}
+footer p{margin:0;max-width:58ch;font-size:var(--t-s);line-height:1.6;opacity:.85}
+
+@media(max-width:640px){footer .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
 </style>
 </head>
 <body>
 
-<style>
-.hero{position:relative;min-height:100svh;color:var(--cream);background:#6b3417 url(img/sala.webp) 30% 60%/cover;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(43,23,12,.82) 0%,rgba(43,23,12,.45) 38%,rgba(43,23,12,0) 60%,rgba(43,23,12,.55) 100%)}
-.top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding-block:var(--s4)}
-.logo{display:flex;align-items:center;gap:var(--s3);font:600 var(--t-s)/1 var(--f-t);text-decoration:none}
-.seal{width:64px;height:64px;flex:none}
-.top a.nav{flex:none;font:500 var(--t-s)/1 var(--f-t);text-decoration:none;border-bottom:2px solid var(--mustard);padding-bottom:var(--s1)}
-.intro{display:grid;align-content:start;justify-items:start;gap:var(--s4);padding-block:var(--s6);max-width:620px;margin-inline-start:auto}
-.intro small{font:500 var(--t-b)/1 var(--f-t);color:var(--mustard)}
-.intro h1{font-family:var(--f-d);font-size:var(--t-l);text-shadow:3px 3px 0 var(--walnut),0 8px 30px rgba(0,0,0,.35)}
-.intro p{margin:0;font-size:var(--t-m);line-height:1.4;max-width:30ch}
-.cta{display:inline-flex;align-items:center;gap:var(--s2);min-height:52px;padding:0 var(--s5);border-radius:999px;background:var(--mustard);color:var(--choc);font:700 var(--t-b)/1 var(--f-t);text-decoration:none;box-shadow:4px 4px 0 var(--choc);transition:transform .2s,box-shadow .2s}
-.cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--choc)}
-.burst{position:absolute;right:max(var(--s4),calc((100vw - var(--max))/2 + var(--s4)));bottom:var(--s9);width:clamp(120px,16vw,168px);aspect-ratio:1;display:grid;place-items:center;text-align:center;color:var(--choc);font:600 var(--t-s)/1.15 var(--f-t)}
-.burst svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--orange);animation:spin 30s linear infinite}
-.burst span{position:relative;transform:rotate(-8deg);color:var(--cream)}
-.burst b{display:block;font:800 44px/1 var(--f-d)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.cue{display:grid;justify-items:center;gap:var(--s2);padding-block:var(--s5);font:500 var(--t-s)/1 var(--f-t);text-decoration:none}
-.cue i{width:2px;height:40px;background:linear-gradient(var(--cream) 50%,transparent 50%) 0 0/2px 16px;animation:drip 1.2s linear infinite}
-@keyframes drip{to{background-position:0 16px}}
-@media(max-width:720px){.intro{margin-inline:0}.burst{bottom:var(--s9);right:var(--s4);width:112px}.burst b{font-size:32px}}
-</style>
 <header class="hero">
+  <img class="bg" src="img/sala-industrial.webp" alt="">
+  <span class="orb" aria-hidden="true"></span>
   <div class="wrap top">
     <a class="logo" href="#">
       <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
@@ -64,124 +191,36 @@ html{scroll-padding-top:140px;scroll-behavior:smooth}
     </a>
     <a class="nav" href="#catalogo">Catálogo</a>
   </div>
-  <div class="wrap" style="width:100%"><div class="intro">
-    <small>O catálogo do clube</small>
-    <h1>Sua pasta de inspirações, agora com links</h1>
-    <p>Tudo o que apareceu nos posts, com o link direto da loja.</p>
-    <a class="cta" href="#catalogo">Abrir o catálogo <span aria-hidden="true">↓</span></a>
-  </div></div>
-  <a class="cue" href="#catalogo">Role para ver os achados<i></i></a>
-  <div class="burst" aria-live="polite">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="100.0,50.0 89.2,57.8 96.2,69.1 83.3,72.2 85.4,85.4 72.2,83.3 69.1,96.2 57.8,89.2 50.0,100.0 42.2,89.2 30.9,96.2 27.8,83.3 14.6,85.4 16.7,72.2 3.8,69.1 10.8,57.8 0.0,50.0 10.8,42.2 3.8,30.9 16.7,27.8 14.6,14.6 27.8,16.7 30.9,3.8 42.2,10.8 50.0,0.0 57.8,10.8 69.1,3.8 72.2,16.7 85.4,14.6 83.3,27.8 96.2,30.9 89.2,42.2"/></svg>
-    <span><b id="count"></b>achados no arquivo</span>
+  <div class="wrap hero-in">
+    <div class="copy">
+      <small><span class="bulb" aria-hidden="true"></span>curadoria do clube</small>
+      <h1>Sua pasta de inspirações, agora com links</h1>
+      <p>Tudo o que apareceu nos posts, com o link direto da loja.</p>
+      <div class="acts">
+        <a class="cta" href="#catalogo">Abrir o catálogo <span aria-hidden="true">↓</span></a>
+        <div class="stat" aria-live="polite"><b id="count"></b><span>achados<br>no arquivo</span></div>
+      </div>
+    </div>
+    <a class="peek" id="peek" href="#catalogo" aria-label="Ver os achados mais recentes"></a>
   </div>
+  <a class="cue" href="#catalogo">Role para ver os achados <i></i></a>
 </header>
 
-<style>
-.stripes{height:24px;background:linear-gradient(var(--orange) 0 25%,var(--mustard) 25% 50%,var(--olive) 50% 75%,var(--walnut) 75%)}
-.marquee{background:var(--mustard);color:var(--choc);overflow:hidden;white-space:nowrap;border-block:2px solid var(--choc)}
-.marquee div{display:inline-flex;gap:var(--s6);padding-block:var(--s3);font:700 var(--t-m)/1 var(--f-d);animation:roll 28s linear infinite}
-.marquee span::after{content:"✺";margin-inline-start:var(--s6);color:var(--orange)}
-@keyframes roll{to{transform:translateX(-50%)}}
-</style>
-<div class="stripes" aria-hidden="true"></div>
-<div class="marquee" aria-hidden="true"><div id="roll"><span>Cantinho de trabalho</span><span>Natal</span><span>Cozinha &amp; casa</span><span>Decoração</span><span>Cantinho de trabalho</span><span>Natal</span><span>Cozinha &amp; casa</span><span>Decoração</span></div></div>
+<div class="checker" aria-hidden="true"></div>
+<div class="marquee" aria-hidden="true"><div id="roll"><span>Decoração</span><span>Setup</span><span>Sala</span><span>Cozinha</span><span>Presente</span><span>Decoração</span><span>Setup</span><span>Sala</span><span>Cozinha</span><span>Presente</span></div></div>
 
-<style>
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
-.bar .wrap{display:grid;gap:var(--s3);padding-block:var(--s3)}
-.search{display:flex;align-items:center;gap:var(--s2);background:light-dark(var(--paper),#2f1a0e);border:2px solid var(--ink);border-radius:999px;padding-inline:var(--s4);min-height:48px}
-.search input{flex:1;border:0;background:none;color:var(--ink);font:16px var(--f-t);min-height:44px;outline:none}
-.search:focus-within{box-shadow:3px 3px 0 var(--orange)}
-.pills{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:2px 6px 6px 2px}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:none;min-height:44px;padding:0 var(--s4);border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:500 var(--t-s)/1 var(--f-t);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
-.pill:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
-.pill[aria-pressed=true]{background:var(--orange);color:#fff;box-shadow:3px 3px 0 var(--ink)}
-.pill .n{opacity:.75;margin-inline-start:var(--s1)}
-.sep{flex:none;width:2px;background:var(--ink);opacity:.3;margin-inline:var(--s1)}
-.preview{display:none;background:var(--olive);color:var(--cream);text-align:center;font:500 var(--t-s)/1.4 var(--f-t);padding:var(--s2) var(--s4)}
-.is-preview .preview{display:block}
-</style>
 <div class="bar" id="catalogo">
   <div class="preview">Modo prévia: os itens agendados aparecem com a data de publicação. Visitantes não veem estes itens.</div>
   <div class="wrap">
-    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar achado, como relógio ou manta" aria-label="Buscar achado"></label>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar achado, como luminária ou quadro" aria-label="Buscar achado"></label>
     <div class="pills" id="pills" role="group" aria-label="Filtrar"></div>
   </div>
 </div>
 
-<style>
-.band{padding-block:var(--s8)}
-.band:nth-child(4n+1){background:var(--bg);--ink2:var(--ink);--sh:var(--choc)}
-.band:nth-child(4n+2){background:var(--olive);--ink2:var(--cream);--sh:#1a1a0a}
-.band:nth-child(4n+3){background:var(--mustard);--ink2:var(--choc);--sh:var(--choc)}
-.band:nth-child(4n+4){background:var(--walnut);--ink2:var(--cream);--sh:#1a0b04}
-.band-h{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--s2) var(--s5);color:var(--ink2);margin-bottom:var(--s6)}
-.band-h .no{font:800 clamp(52px,9vw,112px)/.8 var(--f-d);color:var(--orange);text-shadow:3px 3px 0 var(--sh)}
-.band:nth-child(4n+3) .no{color:var(--cream)}
-.band-h h2{font:700 clamp(30px,5vw,52px)/1 var(--f-d)}
-.band-h p{margin:var(--s2) 0 0;font-size:var(--t-s);opacity:.85}
-.band-h small{display:block;font:600 var(--t-s)/1 var(--f-t);margin-bottom:var(--s2);opacity:.9}
-.band-h a{color:inherit}
-.arrows{display:none;gap:var(--s2);grid-column:1/-1}
-.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink2);background:transparent;color:var(--ink2);font:600 18px/1 var(--f-t);cursor:pointer}
-.arrows span{align-self:center;font-size:var(--t-s);opacity:.85;margin-inline-start:var(--s2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:var(--s6) var(--s5)}
-.card{display:flex;flex-direction:column;background:var(--paper);color:var(--choc);border:2px solid var(--choc);border-radius:var(--r);overflow:hidden;text-decoration:none;box-shadow:6px 6px 0 var(--sh);transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sh)}
-.card:focus-visible{outline-color:var(--orange)}
-.tile{position:relative;aspect-ratio:1;background:#efd9b2;display:grid;place-items:center;border-bottom:2px solid var(--choc);overflow:hidden}
-.tile::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--mustard) 55%,var(--orange) 56% 70%,transparent 71%)}
-.tile .em{position:relative;font-size:68px;line-height:1}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.card:hover .tile img{transform:scale(1.04)}
-.store{position:absolute;top:var(--s3);left:var(--s3);font:600 12px/1 var(--f-t);padding:6px var(--s2);border-radius:999px;border:1.5px solid var(--choc)}
-.idx{position:absolute;top:var(--s3);right:var(--s3);font:600 12px/1 var(--f-t);color:var(--walnut);background:var(--paper);padding:6px var(--s2);border-radius:999px;border:1.5px solid var(--choc)}
-.when{position:absolute;bottom:var(--s3);left:var(--s3);right:var(--s3);font:600 12px/1.3 var(--f-t);padding:6px var(--s2);border-radius:var(--s2);background:var(--choc);color:var(--cream)}
-.body{display:grid;gap:var(--s1);padding:var(--s4);flex:1;align-content:start}
-.body h3{font:600 var(--t-m)/1.15 var(--f-t)}
-.body p{margin:0;color:#6a4426;font-size:var(--t-s)}
-.go{display:flex;justify-content:space-between;align-items:center;margin:0 var(--s4) var(--s4);padding:var(--s3) var(--s4);border-radius:999px;background:var(--choc);color:var(--cream);font:600 var(--t-s)/1 var(--f-t);transition:background .2s}
-.card:hover .go{background:var(--orange)}
-.empty{text-align:center;padding:var(--s9) var(--s4);color:var(--mute)}
-.empty b{display:block;font:700 32px/1.1 var(--f-d);color:var(--ink);margin-bottom:var(--s2)}
-.loading{text-align:center;padding:var(--s8);color:var(--mute)}
-.older{background:var(--bg)!important;--ink2:var(--ink);--sh:var(--choc);border-top:2px solid var(--ink)}
-.older-h{margin-bottom:var(--s4)}
-.older-h h2{font:700 clamp(26px,4vw,40px)/1 var(--f-d);font-variation-settings:"SOFT" 100}
-.older-h p{margin:var(--s2) 0 0;color:var(--mute);font-size:var(--t-s)}
-.older details{border-bottom:2px solid var(--ink)}
-.older summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding-block:var(--s4);cursor:pointer;list-style:none;min-height:44px}
-.older summary::-webkit-details-marker{display:none}
-.older summary:hover .t b{text-decoration:underline}
-.older summary .no{font:800 32px/1 var(--f-d);color:var(--orange);font-variation-settings:"SOFT" 100}
-.older summary .t{display:grid;gap:2px}.older summary b{font:600 var(--t-m)/1.2 var(--f-t)}.older summary small{color:var(--mute);font-size:var(--t-s)}
-.older .chev{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 22px/1 var(--f-t);transition:transform .2s}
-.older details[open] .chev{transform:rotate(45deg)}
-.older .inner{padding-block:var(--s4) var(--s6)}
-.older .inner .band-h{display:none}
-@media(max-width:720px){.older .inner .band-h{display:grid}.older .inner .band-h .no,.older .inner .band-h>div:not(.arrows){display:none}.older .inner .band-h{margin-bottom:var(--s4)}}
-@media(max-width:720px){
- .arrows{display:flex}
- .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--s4);margin-inline:calc(-1*var(--s4));padding:var(--s1) var(--s4) var(--s5);scroll-padding-inline:var(--s4);scrollbar-width:none}
- .grid::-webkit-scrollbar{display:none}
- .grid .card{flex:0 0 78%;scroll-snap-align:start}
- .band{padding-block:var(--s7)}
-}
-</style>
 <main id="list"><p class="loading">Abrindo o arquivo…</p></main>
 
-<style>
-footer{background:var(--choc);color:var(--cream)}
-footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:center;padding-block:var(--s7)}
-footer .seal{width:88px;height:88px;color:var(--mustard)}
-footer p{margin:0;max-width:60ch;font-size:var(--t-s);line-height:1.6}
-footer strong{font:700 var(--t-m)/1.2 var(--f-d);display:block;margin-bottom:var(--s2);color:var(--mustard)}
-@media(max-width:560px){footer .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
-</style>
+<div class="checker" aria-hidden="true"></div>
 <footer>
-  <div class="stripes" aria-hidden="true"></div>
   <div class="wrap">
     <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
       <text font-family="Jost,sans-serif" font-size="9" font-weight="600" fill="currentColor"><textPath href="#ring" textLength="255" lengthAdjust="spacingAndGlyphs">LITTLE ARCHIVES CLUB · LITTLE ARCHIVES CLUB · </textPath></text>
@@ -191,53 +230,27 @@ footer strong{font:700 var(--t-m)/1.2 var(--f-d);display:block;margin-bottom:var
       <strong>Obrigada por passar no clube</strong>
       <p>Os links desta página são de afiliado. Se você comprar por eles, eu recebo uma pequena comissão e você não paga nada a mais. É assim que o arquivo continua crescendo. © 2026 Little Archives Club</p>
     </div>
+    <span class="onair" aria-hidden="true">ON AIR</span>
   </div>
 </footer>
 
 <script>
 {
 const SHEET = '1PRKYXyUoAuFoViXsAKA6U1bSV1hxNyK0HXnZHNT5kQ0';
+const PAGE = 12;   // quantos achados aparecem na vitrine antes do "Ver mais"
+const COLS = ['ativo','publicar_em','emoji','nome','categoria','link','imagem','descricao','destaque','tags','ativo_ate'];
 // Cópia da planilha, usada só quando ela não pode ser lida (por exemplo, na prévia do Claude).
-const SNAP = {
-  lojas: [{loja:'Shopee',aba:'Shopee',cor:'#EE4D2D',ativa:'TRUE'},{loja:'Mercado Livre',aba:'Mercado Livre',cor:'#FFE600',ativa:'TRUE'}],
-  archives: [
-    {archive:'001',categoria:'Cantinho de trabalho',titulo:'O setup dos sonhos',link_post:''},
-    {archive:'002',categoria:'Natal',titulo:'',link_post:''},
-    {archive:'003',categoria:'Cozinha & casa',titulo:'',link_post:''},
-    {archive:'004',categoria:'Decoração',titulo:'Decorações super diferentes',link_post:''}],
-  abas: {
-    'Shopee': [
-      ['TRUE','','💡','Luminária de mesa','Cantinho de trabalho','https://s.shopee.com.br/9KkJLShmqd','img/produtos/luminaria-mesa.webp'],
-      ['TRUE','','🌿','Planta jiboia','Cantinho de trabalho','https://s.shopee.com.br/8AYLyBzXnX','img/produtos/jiboia.webp'],
-      ['TRUE','','🧶','Manta sofá','Natal','https://s.shopee.com.br/6L6lCoyHlQ','img/produtos/manta-sofa.webp'],
-      ['TRUE','','🛋️','Capas almofadas','Natal','https://s.shopee.com.br/8fUfzEHr1q','img/produtos/capas-almofadas.webp'],
-      ['TRUE','','🧦','Meia Natalina','Natal','https://s.shopee.com.br/4qHxT72RdZ','img/produtos/meia-natalina.webp'],
-      ['TRUE','15/12/2026 16:00','🪵','Tábua madeira maciça','Cozinha & casa','https://s.shopee.com.br/9fNDGmKdll','img/produtos/tabua-madeira.webp'],
-      ['TRUE','15/12/2026 16:00','🧶','Passadeira belga','Cozinha & casa','https://s.shopee.com.br/115EwyWns1','img/produtos/passadeira-belga.webp'],
-      ['TRUE','18/12/2026 10:00','💡','Luminária Retrô','Decoração','https://s.shopee.com.br/8fUg6TyjKj','img/produtos/luminaria-retro.webp'],
-      ['TRUE','18/12/2026 10:00','🎨','Azulejo decorativo','Decoração','https://s.shopee.com.br/3LT9kiVYuc','img/produtos/azulejo-decorativo.webp']],
-    'Mercado Livre': [
-      ['TRUE','','🌊','Quadro onda','Cantinho de trabalho','https://meli.la/1tncvma','img/produtos/quadro-onda.webp'],
-      ['TRUE','','🐈','Quadro gato','Cantinho de trabalho','https://meli.la/2NnJeDD','img/produtos/quadro-gato.webp'],
-      ['TRUE','','🖱️','Mousepad','Cantinho de trabalho','https://meli.la/21YZUVG','img/produtos/mousepad.webp'],
-      ['TRUE','','🎅','Kit 3 bonecos pendentes','Natal','https://meli.la/2bnJcEu','img/produtos/bonecos-pendentes.webp'],
-      ['TRUE','','⛄','Kit 3 bonecos natalinos','Natal','https://meli.la/1xbt66c','img/produtos/bonecos-natalinos.webp'],
-      ['TRUE','15/12/2026 16:00','🧺','Kit 10 toalhas algodão','Cozinha & casa','https://meli.la/1maCYNu','img/produtos/toalhas.webp'],
-      ['TRUE','15/12/2026 16:00','🥣','Kit 3 bowls inox','Cozinha & casa','https://meli.la/2yoiDVa','img/produtos/bowls-inox.webp'],
-      ['TRUE','18/12/2026 10:00','🐴','Gancho cavalo','Decoração','https://meli.la/2Q4wGSg','img/produtos/gancho-cavalo.webp'],
-      ['TRUE','18/12/2026 10:00','🕰️','Relógio parede','Decoração','https://meli.la/1a1RMm9','img/produtos/relogio-parede.webp'],
-      ['TRUE','18/12/2026 10:00','📚','Book Nook','Decoração','https://meli.la/24adeub','img/produtos/book-nook.webp']]
-  }
-};
-const COLS = ['ativo','publicar_em','emoji','nome','categoria','link','imagem','descricao','destaque'];
+const SNAP = {"lojas": [{"loja": "Shopee", "aba": "Shopee", "cor": "#EE4D2D", "ativa": "TRUE"}, {"loja": "Mercado Livre", "aba": "Mercado Livre", "cor": "#FFE600", "ativa": "TRUE"}], "archives": [{"archive": "001", "categoria": "Cantinho de trabalho", "titulo": "O setup dos sonhos", "link_post": "https://www.instagram.com/p/Dg6B0pUmuK9/?img_index=1", "capa": "img/archives/archive-001.webp"}, {"archive": "002", "categoria": "Natal", "titulo": "Decorações natalinas", "link_post": "https://www.instagram.com/p/Dg7bUn7pYJU/?img_index=1", "capa": "img/archives/archive-002.webp"}, {"archive": "003", "categoria": "Cozinha & casa", "titulo": "Essenciais cozinha", "link_post": "https://www.instagram.com/p/Dg-3Bg5o_yM/?img_index=1", "capa": "img/archives/archive-003.webp"}, {"archive": "004", "categoria": "Decoração", "titulo": "Decorações super diferentes", "link_post": "", "capa": "img/archives/archive-004.webp"}], "abas": {"Shopee": [["TRUE", "", "💡", "Luminária de mesa", "Cantinho de trabalho", "https://s.shopee.com.br/9KkJLShmqd", "img/produtos/luminaria-mesa.webp", "", "FALSE", "luminárias, setup, presente", ""], ["TRUE", "", "🌿", "Planta jiboia", "Cantinho de trabalho", "https://s.shopee.com.br/8AYLyBzXnX", "img/produtos/jiboia.webp", "", "FALSE", "plantas, setup, sala", ""], ["TRUE", "", "🧶", "Manta sofá", "Natal", "https://s.shopee.com.br/6L6lCoyHlQ", "img/produtos/manta-sofa.webp", "", "FALSE", "têxteis, sala, natal", ""], ["TRUE", "", "🛋️", "Capas almofadas", "Natal", "https://s.shopee.com.br/8fUfzEHr1q", "img/produtos/capas-almofadas.webp", "", "FALSE", "têxteis, sala, natal", "06/01/2027 23:59"], ["TRUE", "", "🧦", "Meia Natalina", "Natal", "https://s.shopee.com.br/4qHxT72RdZ", "img/produtos/meia-natalina.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "15/12/2026 16:00", "🪵", "Tábua madeira maciça", "Cozinha & casa", "https://s.shopee.com.br/9fNDGmKdll", "img/produtos/tabua-madeira.webp", "", "FALSE", "cozinha, madeira, presente", ""], ["TRUE", "15/12/2026 16:00", "🧶", "Passadeira belga", "Cozinha & casa", "https://s.shopee.com.br/115EwyWns1", "img/produtos/passadeira-belga.webp", "", "FALSE", "tapetes, cozinha", ""], ["TRUE", "18/12/2026 10:00", "💡", "Luminária Retrô", "Decoração", "https://s.shopee.com.br/8fUg6TyjKj", "img/produtos/luminaria-retro.webp", "", "FALSE", "luminárias, sala, presente", ""], ["TRUE", "18/12/2026 10:00", "🎨", "Azulejo decorativo", "Decoração", "https://s.shopee.com.br/3LT9kiVYuc", "img/produtos/azulejo-decorativo.webp", "", "FALSE", "decoração, sala", ""]], "Mercado Livre": [["TRUE", "", "🌊", "Quadro onda", "Cantinho de trabalho", "https://meli.la/1tncvma", "img/produtos/quadro-onda.webp", "", "FALSE", "quadros, setup, decoração", ""], ["TRUE", "", "🐈", "Quadro gato", "Cantinho de trabalho", "https://meli.la/2NnJeDD", "img/produtos/quadro-gato.webp", "", "FALSE", "quadros, setup, decoração", ""], ["TRUE", "", "🖱️", "Mousepad", "Cantinho de trabalho", "https://meli.la/21YZUVG", "img/produtos/mousepad.webp", "", "FALSE", "setup", ""], ["TRUE", "", "🎅", "Kit 3 bonecos pendentes", "Natal", "https://meli.la/2bnJcEu", "img/produtos/bonecos-pendentes.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "", "⛄", "Kit 3 bonecos natalinos", "Natal", "https://meli.la/1xbt66c", "img/produtos/bonecos-natalinos.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "15/12/2026 16:00", "🧺", "Kit 10 toalhas algodão", "Cozinha & casa", "https://meli.la/1maCYNu", "img/produtos/toalhas.webp", "", "FALSE", "cozinha, têxteis", ""], ["TRUE", "15/12/2026 16:00", "🥣", "Kit 3 bowls inox", "Cozinha & casa", "https://meli.la/2yoiDVa", "img/produtos/bowls-inox.webp", "", "FALSE", "cozinha, organização", ""], ["TRUE", "18/12/2026 10:00", "🐴", "Gancho cavalo", "Decoração", "https://meli.la/2Q4wGSg", "img/produtos/gancho-cavalo.webp", "", "FALSE", "decoração, organização", ""], ["TRUE", "18/12/2026 10:00", "🕰️", "Relógio parede", "Decoração", "https://meli.la/1a1RMm9", "img/produtos/relogio-parede.webp", "", "FALSE", "decoração, sala", ""], ["TRUE", "18/12/2026 10:00", "📚", "Book Nook", "Decoração", "https://meli.la/24adeub", "img/produtos/book-nook.webp", "", "FALSE", "livros, decoração, presente", ""]]}};
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yes = v => /^(true|verdadeiro|sim|1|x)$/i.test(String(v).trim());
 const safeUrl = u => /^https?:\/\//i.test(String(u).trim()) ? String(u).trim() : '';
 const safeImg = u => { const v=String(u||'').trim(); return /^https?:\/\//i.test(v) || /^[\w\-./]+\.(webp|jpe?g|png|gif)$/i.test(v) ? v : ''; };
-const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const two = n => String(n).padStart(2,'0');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const plural = (n,a,b) => `${n} ${n===1?a:b}`;
 const track = (name, data) => { try { window.umami && umami.track(name, data); } catch(e){} };
 
 function csv(text){
@@ -256,23 +269,24 @@ async function tab(name){
   if(!r.ok) throw new Error(r.status);
   return toObjs(csv(await r.text()));
 }
-function when(s){
+function when(s, endOfDay){
   if(!s) return null;
   const m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
-  if(m) return new Date(+m[3], m[2]-1, +m[1], +(m[4]||0), +(m[5]||0));
+  if(m) return new Date(+m[3], m[2]-1, +m[1], m[4]?+m[4]:(endOfDay?23:0), m[5]?+m[5]:(endOfDay?59:0));
   const d = new Date(s.replace(' ','T')); return isNaN(d) ? null : d;
 }
 function ink(hex){
-  const h=hex.replace('#','');if(h.length<6)return '#2b170c';
+  const h=String(hex).replace('#','');if(h.length<6)return '#24201b';
   const [r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));
-  return (r*299+g*587+b*114)/1000>150?'#2b170c':'#ffffff';
+  return (r*299+g*587+b*114)/1000>150?'#24201b':'#ffffff';
 }
 
-let items=[], arch={}, cat='Tudo', store='', q='';
+let items=[], archs=[], tag='', store='', q='', shown=PAGE, lastKey='';
 const preview = () => location.hash === '#preview';
+const anchor = () => (location.hash.match(/^#archive-(\d+)$/)||[])[1];
 
 async function load(){
-  let lojas, data={};
+  let lojas, data={}, arcRows;
   try{
     lojas = (await tab('Lojas')).filter(l=>l.loja && yes(l.ativa));
     for(const l of lojas) data[l.aba||l.loja] = await tab(l.aba||l.loja);
@@ -280,105 +294,126 @@ async function load(){
     lojas = SNAP.lojas;
     for(const [k,rows] of Object.entries(SNAP.abas)) data[k] = rows.map(r=>Object.fromEntries(COLS.map((c,i)=>[c,r[i]??''])));
   }
-  let archs;
-  try{ archs = (await tab('Archives')).filter(a=>a.categoria); }catch(e){ archs = SNAP.archives; }
-  arch = Object.fromEntries(archs.map(a=>[norm(a.categoria).trim(), {...a, archive:String(a.archive||'').replace(/\D/g,'').padStart(3,'0')}]));
+  try{ arcRows = await tab('Archives'); }catch(e){ arcRows = SNAP.archives; }
+  archs = arcRows.filter(a=>a.categoria).map(a=>({...a, no:String(a.archive||'').replace(/\D/g,'').padStart(3,'0')}))
+    .sort((x,y)=>y.no.localeCompare(x.no));
+  const byCat = Object.fromEntries(archs.map(a=>[norm(a.categoria), a]));
+  let n = 0;
   items = lojas.flatMap(l => (data[l.aba||l.loja]||[])
     .filter(p => p.nome && safeUrl(p.link))
-    .map(p => ({...p, loja:l.loja, cor:l.cor||'#5a2a12', on:yes(p.ativo), quando:when(p.publicar_em), top:yes(p.destaque)})));
-  render();
+    .map(p => ({...p, i:n++, loja:l.loja, cor:l.cor||'#6b3a1e', on:yes(p.ativo), top:yes(p.destaque),
+      quando:when(p.publicar_em), ate:when(p.ativo_ate, true), arc:byCat[norm(p.categoria)]||null,
+      tagList:String(p.tags||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean)})));
+  render(true);
 }
 
-const visible = () => { const now=new Date(); return items.filter(p => p.on && (preview() || !p.quando || p.quando <= now)); };
+function visible(){
+  const now = new Date();
+  return items.filter(p => p.on && (preview() || ((!p.quando || p.quando <= now) && (!p.ate || p.ate >= now))))
+    .sort((x,y) => ((y.arc&&y.arc.no)||'000').localeCompare((x.arc&&x.arc.no)||'000') || ((y.quando||0)-(x.quando||0)) || x.i-y.i);
+}
 
-function card(p,i){
+function card(p, i, showArc){
   const later = p.quando && p.quando > new Date();
   const img = safeImg(p.imagem);
-  const ar = (arch[norm(p.categoria||'').trim()]||{}).archive || '';
+  const ar = p.arc ? p.arc.no : '';
   return `<a class="card" href="${esc(safeUrl(p.link))}" target="_blank" rel="sponsored noopener" data-umami-event="Clique produto" data-umami-event-produto="${esc(p.nome)}" data-umami-event-loja="${esc(p.loja)}" data-umami-event-archive="${esc(ar)}">
-    <div class="tile"><span class="em" aria-hidden="true">${esc(p.emoji||'✺')}</span>${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:''}
-      <span class="store" style="background:${esc(p.cor)};color:${ink(p.cor)}">${esc(p.loja)}</span><span class="idx">Nº ${two(i+1)}</span>
+    <div class="tile"><span class="em" aria-hidden="true">${esc(p.emoji||'◐')}</span>${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:''}
+      <span class="store" style="background:${esc(p.cor)};color:${ink(p.cor)}">${esc(p.loja)}</span>${showArc?'':`<span class="idx">Nº ${two(i+1)}</span>`}
       ${later?`<span class="when">Agendado para ${esc(p.quando.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</span>`:''}</div>
-    <div class="body"><h3>${esc(p.nome)}</h3>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}</div>
+    <div class="body">${showArc&&ar?`<small>Archive nº ${esc(ar)}</small>`:''}<h3>${esc(p.nome)}</h3>${p.descricao?`<p>${esc(p.descricao)}</p>`:''}</div>
     <span class="go">Ver ${p.loja==='Shopee'?'na':'no'} ${esc(p.loja)} <span aria-hidden="true">→</span></span></a>`;
 }
 
+function head(a, arr, arrows){
+  const post = safeUrl(a.link_post);
+  const label = `Archive nº ${a.no}`;
+  return `<div class="band-h"><span class="no" aria-hidden="true">${esc(a.no)}</span><div>
+      <small>${post?`<a href="${esc(post)}" target="_blank" rel="noopener" data-umami-event="Ver post" data-umami-event-archive="${esc(a.no)}">${label} · ver o post ↗</a>`:label}</small>
+      <h2>${esc(a.titulo||a.categoria)}</h2><p>${a.titulo?esc(a.categoria)+' · ':''}${plural(arr.length,'achado','achados')}</p></div>
+      ${arrows&&arr.length>1?`<div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Próximo">→</button><span>Deslize para ver todos</span></div>`:''}</div>`;
+}
+
 function chrome(list){
-  const cats=[...new Set(list.map(p=>p.categoria||'Outros'))];
-  const stores=[...new Set(list.map(p=>p.loja))];
-  const b=(label,kind,val,n,on)=>`<button class="pill" type="button" data-k="${kind}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${n!=null?`<span class="n">${n}</span>`:''}</button>`;
-  $('#pills').innerHTML = b('Tudo','cat','Tudo',list.length,cat==='Tudo')
-    + cats.map(c=>b(c,'cat',c,list.filter(p=>(p.categoria||'Outros')===c).length,cat===c)).join('')
+  const count = {};
+  list.forEach(p => p.tagList.forEach(t => count[t]=(count[t]||0)+1));
+  const tags = Object.keys(count).sort((a,b)=>count[b]-count[a]||a.localeCompare(b));
+  const stores = [...new Set(list.map(p=>p.loja))];
+  const b = (label,kind,val,n,on) => `<button class="pill" type="button" data-k="${kind}" data-v="${esc(val)}" aria-pressed="${on}">${esc(label)}${n!=null?`<span class="n">${n}</span>`:''}</button>`;
+  $('#pills').innerHTML = b('Tudo','tag','',list.length,!tag)
+    + tags.map(t=>b(cap(t),'tag',t,count[t],tag===t)).join('')
     + (stores.length>1?'<span class="sep"></span>'+stores.map(s=>b(s,'store',s,null,store===s)).join(''):'');
   $('#count').textContent = list.length;
-  if(cats.length) $('#roll').innerHTML = [...cats,...cats,...cats,...cats].map(c=>`<span>${esc(c)}</span>`).join('');
+  const pk = list.filter(p=>safeImg(p.imagem)).slice(0,4);
+  $('#peek').innerHTML = pk.length ? `<small>Novos no arquivo</small><span class="row">${pk.map(p=>`<img src="${esc(safeImg(p.imagem))}" alt="">`).join('')}</span><b>Ver ${plural(list.length,'achado','achados')} →</b>` : '';
+  if(tags.length){ const r=tags.slice(0,8).map(cap); $('#roll').innerHTML=[...r,...r,...r].map(t=>`<span>${esc(t)}</span>`).join(''); }
 }
 
-const OPEN_LATEST = 3;   // quantos archives mais recentes aparecem abertos
-const anchor = () => (location.hash.match(/^#archive-(\d+)$/)||[])[1];
-const head = (g,arr,a) => {
-  const post = safeUrl(a.link_post);
-  const label = a.archive ? `Archive nº ${a.archive}` : '';
-  return `<div class="band-h"><span class="no" aria-hidden="true">${a.archive?esc(a.archive):'✺'}</span><div>
-      ${label?`<small>${post?`<a href="${esc(post)}" target="_blank" rel="noopener" data-umami-event="Ver post" data-umami-event-archive="${esc(a.archive)}">${label} · ver o post ↗</a>`:label}</small>`:''}
-      <h2>${esc(a.titulo||g)}</h2><p>${a.titulo?esc(g)+' · ':''}${arr.length} ${arr.length===1?'achado':'achados'}</p></div>
-      ${arr.length>1?`<div class="arrows"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Próximo">→</button><span>Deslize para ver todos</span></div>`:''}</div>`;
-};
-const grid = arr => `<div class="grid">${arr.map(card).join('')}</div>`;
-const idOf = a => a.archive ? `archive-${a.archive}` : '';
-
-function render(){
+function render(first){
   document.body.classList.toggle('is-preview', preview());
   const all = visible();
+  lastKey = all.map(p=>p.nome).join('|');
   chrome(all);
   const words = norm(q).split(/\s+/).filter(Boolean);
-  const list = all.filter(p => (cat==='Tudo'||(p.categoria||'Outros')===cat) && (!store||p.loja===store)
-    && words.every(w => norm(`${p.nome} ${p.categoria} ${p.descricao} ${p.loja}`).includes(w)));
-  if(!list.length){
-    $('#list').innerHTML = `<div class="empty"><b>Nada nesta gaveta</b>Tente outra palavra ou volte para todas as categorias.</div>`;
-    return;
-  }
-  const info = g => arch[norm(g).trim()] || {};
-  const groups = [...new Set(list.map(p=>p.categoria||'Outros'))]
-    .map(g=>[g,list.filter(p=>(p.categoria||'Outros')===g),info(g)])
-    .sort((x,y)=>(y[2].archive||'000').localeCompare(x[2].archive||'000'));   // mais recente primeiro
-  const browsing = cat==='Tudo' && !store && !words.length;
-  const top = list.filter(p=>p.top);
-  const open = browsing ? groups.slice(0,OPEN_LATEST) : groups;
-  const older = browsing ? groups.slice(OPEN_LATEST) : [];
+  const live = archs.map(a=>({a, arr:all.filter(p=>p.arc===a)})).filter(x=>x.arr.length);
   const wanted = anchor();
-  let html = (browsing && top.length ? `<section class="band"><div class="wrap">${head('Em destaque',top,{})}${grid(top)}</div></section>` : '')
-    + open.map(([g,arr,a]) => `<section class="band" id="${idOf(a)}"><div class="wrap">${head(g,arr,a)}${grid(arr)}</div></section>`).join('');
-  if(older.length) html += `<section class="band older"><div class="wrap">
-      <div class="older-h"><h2>Archives anteriores</h2><p>${older.length} ${older.length===1?'post':'posts'} · toque para abrir</p></div>
-      ${older.map(([g,arr,a]) => `<details id="${idOf(a)}"${wanted&&wanted===a.archive?' open':''}><summary>
-          <span class="no">${a.archive?esc(a.archive):'✺'}</span><span class="t"><b>${esc(a.titulo||g)}</b><small>${a.titulo?esc(g)+' · ':''}${arr.length} ${arr.length===1?'achado':'achados'}</small></span><span class="chev" aria-hidden="true">+</span></summary>
-          <div class="inner">${head(g,arr,a)}${grid(arr)}</div></details>`).join('')}
-    </div></section>`;
+  const filtering = tag || store || words.length;
+  let html = '';
+
+  if(wanted && !filtering){
+    const x = live.find(x=>x.a.no===wanted.padStart(3,'0'));
+    html = `<section class="band"><div class="wrap"><a class="back" href="#archives">← Todos os archives</a>`
+      + (x ? head(x.a, x.arr, false) + `<div class="grid all">${x.arr.map((p,i)=>card(p,i,false)).join('')}</div>`
+           : `<div class="empty"><b>Esse archive ainda não está no ar</b>Volte daqui a pouco ou veja os outros archives.</div>`)
+      + `</div></section>`;
+  } else if(filtering){
+    const list = all.filter(p => (!tag||p.tagList.includes(tag)) && (!store||p.loja===store)
+      && words.every(w => norm(`${p.nome} ${p.categoria} ${p.descricao} ${p.loja} ${p.tags}`).includes(w)));
+    const what = [tag&&cap(tag), store, words.length&&`“${q.trim()}”`].filter(Boolean).join(' · ');
+    html = `<section class="band"><div class="wrap"><div class="sec-h"><div><small>Resultado</small><h2>${esc(what)}</h2><p>${plural(list.length,'achado','achados')}</p></div><button class="clear" type="button" data-clear>Limpar filtros ×</button></div>`
+      + (list.length ? `<div class="grid all">${list.slice(0,shown).map(p=>card(p,0,true)).join('')}</div>${more(list.length)}`
+                     : `<div class="empty"><b>Nada nesta gaveta</b>Tente outra palavra ou outra tag.</div>`)
+      + `</div></section>`;
+  } else {
+    const latest = live[0];
+    if(latest) html += `<section class="band" id="ultimo"><div class="wrap"><div class="kicker"><i aria-hidden="true"></i>No ar agora · último archive</div>${head(latest.a, latest.arr, true)}<div class="grid slide">${latest.arr.map((p,i)=>card(p,i,false)).join('')}</div></div></section>`;
+    if(live.length) html += `<section class="band" id="archives"><div class="wrap"><div class="sec-h"><div><small>${plural(live.length,'post','posts')}</small><h2>Archives</h2><p>Cada post vira um archive. Toque na capa para ver os achados dele.</p></div></div>
+      <div class="covers">${live.map(({a,arr})=>{ const img=safeImg(a.capa) || safeImg((arr.find(p=>safeImg(p.imagem))||{}).imagem);
+        return `<a class="cover" href="#archive-${esc(a.no)}" data-umami-event="Abrir archive" data-umami-event-archive="${esc(a.no)}">
+          <span class="ph">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}</span>
+          <span class="meta"><small>Archive nº ${esc(a.no)}</small><b>${esc(a.titulo||a.categoria)}</b><em>${plural(arr.length,'achado','achados')}</em></span></a>`; }).join('')}</div></div></section>`;
+    html += `<section class="band" id="todos"><div class="wrap"><div class="sec-h"><div><small>Vitrine</small><h2>Todos os achados</h2><p>Do mais novo para o mais antigo. Use as tags lá em cima para filtrar.</p></div></div>
+      <div class="grid all">${all.slice(0,shown).map(p=>card(p,0,true)).join('')}</div>${more(all.length)}</div></section>`;
+  }
   $('#list').innerHTML = html;
-  lastKey = all.map(p=>p.nome).join('|');
-  if(wanted){ const el = document.getElementById('archive-'+wanted); if(el) requestAnimationFrame(()=>el.scrollIntoView()); }
+  if(wanted && !filtering && !first) requestAnimationFrame(()=>$('#list').scrollIntoView());
+  if(wanted && first) setTimeout(()=>{ $('#list').scrollIntoView(); track('Chegou pelo link do archive', {archive: wanted}); }, 300);
 }
-let lastKey = '';
+const more = total => total > shown ? `<div class="more"><button type="button" data-more>Ver mais achados</button><span>Mostrando ${shown} de ${total}</span></div>` : '';
 
 $('#pills').addEventListener('click', e => {
   const b = e.target.closest('.pill'); if(!b) return;
-  if(b.dataset.k==='cat') cat = b.dataset.v; else store = store===b.dataset.v ? '' : b.dataset.v;
-  track('Filtro', {valor: b.dataset.v});
-  render();
+  if(b.dataset.k==='tag') tag = tag===b.dataset.v ? '' : b.dataset.v; else store = store===b.dataset.v ? '' : b.dataset.v;
+  shown = PAGE; track('Filtro', {valor: b.dataset.v || 'tudo'});
+  if(anchor()) history.replaceState(null,'',location.pathname);
+  render(); $('#catalogo').scrollIntoView();
 });
 $('#list').addEventListener('click', e => {
+  if(e.target.closest('[data-more]')){ shown += PAGE; track('Ver mais', {}); render(); return; }
+  if(e.target.closest('[data-clear]')){ tag=''; store=''; q=''; $('#q').value=''; shown=PAGE; render(); return; }
   const b = e.target.closest('.arrows button'); if(!b) return;
   const g = b.closest('.band-h').nextElementSibling;
   g.scrollBy({left: +b.dataset.dir * g.querySelector('.card').offsetWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
-let qt; $('#q').addEventListener('input', e => { q = e.target.value; render();
+let qt; $('#q').addEventListener('input', e => { q = e.target.value; shown = PAGE; render();
   clearTimeout(qt); const t = q.trim(); if(t.length>2) qt = setTimeout(()=>track('Busca', {termo: t.toLowerCase()}), 1500); });
-$('#list').addEventListener('toggle', e => { if(e.target.matches('details') && e.target.open) track('Abrir archive', {archive: e.target.id.replace('archive-','')}); }, true);
-addEventListener('load', () => { const a = anchor(); if(a) setTimeout(()=>track('Chegou pelo link do archive', {archive: a}), 800); });
-addEventListener('hashchange', render);
-// a cada minuto, só redesenha se algum agendado entrou no ar (não fecha nada que a pessoa abriu)
+addEventListener('hashchange', () => { shown = PAGE; const a = anchor(); if(a){ tag=''; store=''; q=''; $('#q').value=''; track('Abrir archive', {archive: a}); } render();
+  if(location.hash==='#archives') requestAnimationFrame(()=>{ const el=$('#archives'); if(el) el.scrollIntoView(); }); });
+// a cada minuto, só redesenha se algum agendado entrou ou saiu do ar
 setInterval(() => { if(visible().map(p=>p.nome).join('|') !== lastKey) render(); }, 60000);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches) $('.hero').addEventListener('pointermove', e => {
+  const r = e.currentTarget.getBoundingClientRect(), g = $('.orb');
+  g.style.setProperty('--mx', ((e.clientX-r.left)/r.width-.5)*80+'px'); g.style.setProperty('--my', ((e.clientY-r.top)/r.height-.5)*50+'px'); });
 load();
 }
 </script>
