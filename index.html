@@ -29,19 +29,8 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 
 /* Topo */
 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;color:var(--cream);isolation:isolate;background:#121211}
-.bgs{position:absolute;inset:0;z-index:-3;overflow:hidden;background:#121211}
-.bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;opacity:0;transform:scale(1.04);transition:opacity 1.8s ease}
-.bgs img.on{opacity:1;animation:kb 9s ease-out forwards}
-@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
-.grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain .9s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-.leak{position:absolute;z-index:-1;top:-10%;bottom:-10%;left:-55%;width:55%;pointer-events:none;mix-blend-mode:screen;opacity:0;background:radial-gradient(closest-side at 50% 40%,rgba(255,160,70,.7),rgba(255,140,60,.25) 55%,transparent),radial-gradient(closest-side at 45% 85%,rgba(229,54,43,.45),transparent);animation:leak 13s ease-in-out infinite}
-@keyframes leak{0%,45%{opacity:0;transform:translateX(0)}60%{opacity:.95}80%{opacity:.5}100%{opacity:0;transform:translateX(290%)}}
-.scene{position:absolute;z-index:2;right:max(var(--s4),calc((100vw - var(--max))/2 + var(--s4)));top:92px;display:inline-flex;align-items:center;gap:var(--s2);padding:8px 14px;border-radius:999px;background:rgba(15,15,14,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);font:400 16px/1 var(--f-s);font-style:italic;color:var(--cream);text-decoration:none;transition:opacity .6s,border-color .2s}
-.scene:hover{border-color:var(--mustard)}
-.scene i{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange)}
-.scene.fade{opacity:0}
-.scene{white-space:nowrap;max-width:calc(100% - 2*var(--s4));overflow:hidden;text-overflow:ellipsis}
+.hero .bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:60% 58%;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translate(-1.5%,-1%)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(14,14,13,.88) 0%,rgba(14,14,13,.6) 38%,rgba(14,14,13,.1) 70%),linear-gradient(180deg,rgba(14,14,13,.55) 0%,transparent 22%,transparent 62%,var(--bg) 100%)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding-block:var(--s4);width:100%}
 .logo{display:flex;align-items:center;gap:var(--s3);font:500 var(--t-b)/1 var(--f-t);text-decoration:none}
@@ -72,8 +61,7 @@ html{scroll-padding-top:150px;scroll-behavior:smooth}
 @keyframes breathe2{50%{box-shadow:0 0 18px 6px rgba(242,181,92,.9)}}
 .onair{padding:8px 14px;border-radius:5px;background:#fbf6ec;color:var(--orange);font:700 16px/1 var(--f-t);box-shadow:0 0 30px rgba(255,240,220,.35)}
 @media(max-width:820px){
- .bgs img{object-position:58% 45%}
- .scene{top:84px}
+ .hero .bg{object-position:58% 40%}
  .hero::before{background:linear-gradient(180deg,rgba(14,14,13,.7) 0%,rgba(14,14,13,.62) 45%,rgba(14,14,13,.85) 75%,var(--bg) 100%)}
  .copy h1{font-size:clamp(36px,10vw,44px)}
  .hero-in{grid-template-columns:1fr;align-items:end}
@@ -187,9 +175,7 @@ footer p{margin:0;max-width:58ch;font-size:var(--t-s);line-height:1.6;opacity:.8
 <body>
 
 <header class="hero">
-  <div class="bgs" id="bgs" aria-hidden="true"><img class="on" data-k="0" src="img/sala-industrial.webp" alt=""></div>
-  <div class="grain" aria-hidden="true"></div><div class="leak" aria-hidden="true"></div>
-  <a class="scene" id="scene" href="#archives" hidden></a>
+  <img class="bg" src="img/sala-industrial.webp" alt="">
   <div class="wrap top">
     <a class="logo" href="#">
       <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
@@ -250,7 +236,7 @@ const SHEET = '1PRKYXyUoAuFoViXsAKA6U1bSV1hxNyK0HXnZHNT5kQ0';
 const PAGE = 12;   // quantos achados aparecem na vitrine antes do "Ver mais"
 const COLS = ['ativo','publicar_em','emoji','nome','categoria','link','imagem','descricao','destaque','tags','ativo_ate'];
 // Cópia da planilha, usada só quando ela não pode ser lida (por exemplo, na prévia do Claude).
-const SNAP = {"lojas": [{"loja": "Shopee", "aba": "Shopee", "cor": "#EE4D2D", "ativa": "TRUE"}, {"loja": "Mercado Livre", "aba": "Mercado Livre", "cor": "#FFE600", "ativa": "TRUE"}], "archives": [{"archive": "001", "categoria": "Cantinho de trabalho", "titulo": "O setup dos sonhos", "link_post": "https://www.instagram.com/p/Dg6B0pUmuK9/?img_index=1", "capa": "img/archives/archive-001.webp", "cena": "img/cenas/archive-001.webp"}, {"archive": "002", "categoria": "Natal", "titulo": "Decorações natalinas", "link_post": "https://www.instagram.com/p/Dg7bUn7pYJU/?img_index=1", "capa": "img/archives/archive-002.webp", "cena": "img/cenas/archive-002.webp"}, {"archive": "003", "categoria": "Cozinha & casa", "titulo": "Essenciais cozinha", "link_post": "https://www.instagram.com/p/Dg-3Bg5o_yM/?img_index=1", "capa": "img/archives/archive-003.webp", "cena": "img/cenas/archive-003.webp"}, {"archive": "004", "categoria": "Decoração", "titulo": "Decorações super diferentes", "link_post": "", "capa": "img/archives/archive-004.webp", "cena": "img/cenas/archive-004.webp"}], "abas": {"Shopee": [["TRUE", "", "💡", "Luminária de mesa", "Cantinho de trabalho", "https://s.shopee.com.br/9KkJLShmqd", "img/produtos/luminaria-mesa.webp", "", "FALSE", "luminárias, setup, presente", ""], ["TRUE", "", "🌿", "Planta jiboia", "Cantinho de trabalho", "https://s.shopee.com.br/8AYLyBzXnX", "img/produtos/jiboia.webp", "", "FALSE", "plantas, setup, sala", ""], ["TRUE", "", "🧶", "Manta sofá", "Natal", "https://s.shopee.com.br/6L6lCoyHlQ", "img/produtos/manta-sofa.webp", "", "FALSE", "têxteis, sala, natal", ""], ["TRUE", "", "🛋️", "Capas almofadas", "Natal", "https://s.shopee.com.br/8fUfzEHr1q", "img/produtos/capas-almofadas.webp", "", "FALSE", "têxteis, sala, natal", "06/01/2027 23:59"], ["TRUE", "", "🧦", "Meia Natalina", "Natal", "https://s.shopee.com.br/4qHxT72RdZ", "img/produtos/meia-natalina.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "15/12/2026 16:00", "🪵", "Tábua madeira maciça", "Cozinha & casa", "https://s.shopee.com.br/9fNDGmKdll", "img/produtos/tabua-madeira.webp", "", "FALSE", "cozinha, madeira, presente", ""], ["TRUE", "15/12/2026 16:00", "🧶", "Passadeira belga", "Cozinha & casa", "https://s.shopee.com.br/115EwyWns1", "img/produtos/passadeira-belga.webp", "", "FALSE", "tapetes, cozinha", ""], ["TRUE", "18/12/2026 10:00", "💡", "Luminária Retrô", "Decoração", "https://s.shopee.com.br/8fUg6TyjKj", "img/produtos/luminaria-retro.webp", "", "FALSE", "luminárias, sala, presente", ""], ["TRUE", "18/12/2026 10:00", "🎨", "Azulejo decorativo", "Decoração", "https://s.shopee.com.br/3LT9kiVYuc", "img/produtos/azulejo-decorativo.webp", "", "FALSE", "decoração, sala", ""]], "Mercado Livre": [["TRUE", "", "🌊", "Quadro onda", "Cantinho de trabalho", "https://meli.la/1tncvma", "img/produtos/quadro-onda.webp", "", "FALSE", "quadros, setup, decoração", ""], ["TRUE", "", "🐈", "Quadro gato", "Cantinho de trabalho", "https://meli.la/2NnJeDD", "img/produtos/quadro-gato.webp", "", "FALSE", "quadros, setup, decoração", ""], ["TRUE", "", "🖱️", "Mousepad", "Cantinho de trabalho", "https://meli.la/21YZUVG", "img/produtos/mousepad.webp", "", "FALSE", "setup", ""], ["TRUE", "", "🎅", "Kit 3 bonecos pendentes", "Natal", "https://meli.la/2bnJcEu", "img/produtos/bonecos-pendentes.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "", "⛄", "Kit 3 bonecos natalinos", "Natal", "https://meli.la/1xbt66c", "img/produtos/bonecos-natalinos.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "15/12/2026 16:00", "🧺", "Kit 10 toalhas algodão", "Cozinha & casa", "https://meli.la/1maCYNu", "img/produtos/toalhas.webp", "", "FALSE", "cozinha, têxteis", ""], ["TRUE", "15/12/2026 16:00", "🥣", "Kit 3 bowls inox", "Cozinha & casa", "https://meli.la/2yoiDVa", "img/produtos/bowls-inox.webp", "", "FALSE", "cozinha, organização", ""], ["TRUE", "18/12/2026 10:00", "🐴", "Gancho cavalo", "Decoração", "https://meli.la/2Q4wGSg", "img/produtos/gancho-cavalo.webp", "", "FALSE", "decoração, organização", ""], ["TRUE", "18/12/2026 10:00", "🕰️", "Relógio parede", "Decoração", "https://meli.la/1a1RMm9", "img/produtos/relogio-parede.webp", "", "FALSE", "decoração, sala", ""], ["TRUE", "18/12/2026 10:00", "📚", "Book Nook", "Decoração", "https://meli.la/24adeub", "img/produtos/book-nook.webp", "", "FALSE", "livros, decoração, presente", ""]]}};
+const SNAP = {"lojas": [{"loja": "Shopee", "aba": "Shopee", "cor": "#EE4D2D", "ativa": "TRUE"}, {"loja": "Mercado Livre", "aba": "Mercado Livre", "cor": "#FFE600", "ativa": "TRUE"}], "archives": [{"archive": "001", "categoria": "Cantinho de trabalho", "titulo": "O setup dos sonhos", "link_post": "https://www.instagram.com/p/Dg6B0pUmuK9/?img_index=1", "capa": "img/archives/archive-001.webp"}, {"archive": "002", "categoria": "Natal", "titulo": "Decorações natalinas", "link_post": "https://www.instagram.com/p/Dg7bUn7pYJU/?img_index=1", "capa": "img/archives/archive-002.webp"}, {"archive": "003", "categoria": "Cozinha & casa", "titulo": "Essenciais cozinha", "link_post": "https://www.instagram.com/p/Dg-3Bg5o_yM/?img_index=1", "capa": "img/archives/archive-003.webp"}, {"archive": "004", "categoria": "Decoração", "titulo": "Decorações super diferentes", "link_post": "", "capa": "img/archives/archive-004.webp"}], "abas": {"Shopee": [["TRUE", "", "💡", "Luminária de mesa", "Cantinho de trabalho", "https://s.shopee.com.br/9KkJLShmqd", "img/produtos/luminaria-mesa.webp", "", "FALSE", "luminárias, setup, presente", ""], ["TRUE", "", "🌿", "Planta jiboia", "Cantinho de trabalho", "https://s.shopee.com.br/8AYLyBzXnX", "img/produtos/jiboia.webp", "", "FALSE", "plantas, setup, sala", ""], ["TRUE", "", "🧶", "Manta sofá", "Natal", "https://s.shopee.com.br/6L6lCoyHlQ", "img/produtos/manta-sofa.webp", "", "FALSE", "têxteis, sala, natal", ""], ["TRUE", "", "🛋️", "Capas almofadas", "Natal", "https://s.shopee.com.br/8fUfzEHr1q", "img/produtos/capas-almofadas.webp", "", "FALSE", "têxteis, sala, natal", "06/01/2027 23:59"], ["TRUE", "", "🧦", "Meia Natalina", "Natal", "https://s.shopee.com.br/4qHxT72RdZ", "img/produtos/meia-natalina.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "15/12/2026 16:00", "🪵", "Tábua madeira maciça", "Cozinha & casa", "https://s.shopee.com.br/9fNDGmKdll", "img/produtos/tabua-madeira.webp", "", "FALSE", "cozinha, madeira, presente", ""], ["TRUE", "15/12/2026 16:00", "🧶", "Passadeira belga", "Cozinha & casa", "https://s.shopee.com.br/115EwyWns1", "img/produtos/passadeira-belga.webp", "", "FALSE", "tapetes, cozinha", ""], ["TRUE", "18/12/2026 10:00", "💡", "Luminária Retrô", "Decoração", "https://s.shopee.com.br/8fUg6TyjKj", "img/produtos/luminaria-retro.webp", "", "FALSE", "luminárias, sala, presente", ""], ["TRUE", "18/12/2026 10:00", "🎨", "Azulejo decorativo", "Decoração", "https://s.shopee.com.br/3LT9kiVYuc", "img/produtos/azulejo-decorativo.webp", "", "FALSE", "decoração, sala", ""]], "Mercado Livre": [["TRUE", "", "🌊", "Quadro onda", "Cantinho de trabalho", "https://meli.la/1tncvma", "img/produtos/quadro-onda.webp", "", "FALSE", "quadros, setup, decoração", ""], ["TRUE", "", "🐈", "Quadro gato", "Cantinho de trabalho", "https://meli.la/2NnJeDD", "img/produtos/quadro-gato.webp", "", "FALSE", "quadros, setup, decoração", ""], ["TRUE", "", "🖱️", "Mousepad", "Cantinho de trabalho", "https://meli.la/21YZUVG", "img/produtos/mousepad.webp", "", "FALSE", "setup", ""], ["TRUE", "", "🎅", "Kit 3 bonecos pendentes", "Natal", "https://meli.la/2bnJcEu", "img/produtos/bonecos-pendentes.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "", "⛄", "Kit 3 bonecos natalinos", "Natal", "https://meli.la/1xbt66c", "img/produtos/bonecos-natalinos.webp", "", "FALSE", "natal, decoração", "06/01/2027 23:59"], ["TRUE", "15/12/2026 16:00", "🧺", "Kit 10 toalhas algodão", "Cozinha & casa", "https://meli.la/1maCYNu", "img/produtos/toalhas.webp", "", "FALSE", "cozinha, têxteis", ""], ["TRUE", "15/12/2026 16:00", "🥣", "Kit 3 bowls inox", "Cozinha & casa", "https://meli.la/2yoiDVa", "img/produtos/bowls-inox.webp", "", "FALSE", "cozinha, organização", ""], ["TRUE", "18/12/2026 10:00", "🐴", "Gancho cavalo", "Decoração", "https://meli.la/2Q4wGSg", "img/produtos/gancho-cavalo.webp", "", "FALSE", "decoração, organização", ""], ["TRUE", "18/12/2026 10:00", "🕰️", "Relógio parede", "Decoração", "https://meli.la/1a1RMm9", "img/produtos/relogio-parede.webp", "", "FALSE", "decoração, sala", ""], ["TRUE", "18/12/2026 10:00", "📚", "Book Nook", "Decoração", "https://meli.la/24adeub", "img/produtos/book-nook.webp", "", "FALSE", "livros, decoração, presente", ""]]}};
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -315,7 +301,6 @@ async function load(){
       quando:when(p.publicar_em), ate:when(p.ativo_ate, true), arc:byCat[norm(p.categoria)]||null,
       tagList:String(p.tags||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean)})));
   render(true);
-  startScenes();
 }
 
 function visible(){
@@ -422,32 +407,6 @@ addEventListener('hashchange', () => { shown = PAGE; const a = anchor(); if(a){ 
   if(location.hash==='#archives') requestAnimationFrame(()=>{ const el=$('#archives'); if(el) el.scrollIntoView(); }); });
 // a cada minuto, só redesenha se algum agendado entrou ou saiu do ar
 setInterval(() => { if(visible().map(p=>p.nome).join('|') !== lastKey) render(); }, 60000);
-// abertura: a foto do loft e depois a cena de cada archive no ar (coluna "cena" da aba Archives), com troca suave
-let scenes = [], si = 0;
-function startScenes(){
-  const now = visible();
-  scenes = [{src: $('#bgs img').getAttribute('src')}].concat(
-    archs.filter(a => safeImg(a.cena) && now.some(p=>p.arc===a)).map(a => ({src: safeImg(a.cena), a})));
-  if(scenes.length < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  setInterval(nextScene, 7000);
-}
-function nextScene(){
-  si = (si + 1) % scenes.length;
-  const sc = scenes[si], box = $('#bgs');
-  let img = [...box.children].find(i => i.dataset.k === String(si));
-  const show = () => {
-    box.querySelectorAll('img.on').forEach(x => x.classList.remove('on'));
-    void img.offsetWidth; img.classList.add('on');
-    const tag = $('#scene'); tag.classList.add('fade');
-    setTimeout(() => {
-      if(sc.a){ tag.hidden = false; tag.href = `#archive-${sc.a.no}`; tag.innerHTML = `<i></i>Em cena: Archive nº ${esc(sc.a.no)} · ${esc(sc.a.titulo||sc.a.categoria)}`; }
-      else tag.hidden = true;
-      tag.classList.remove('fade');
-    }, 500);
-  };
-  if(!img){ img = new Image(); img.alt=''; img.dataset.k = String(si); img.onload = show; img.src = sc.src; box.appendChild(img); }
-  else show();
-}
 load();
 }
 </script>
